@@ -1,0 +1,394 @@
+@prefix : <http://example.org/SoftwareSupplyChainOnto#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix swrl: <http://www.w3.org/2003/11/swrl#> .
+@prefix swrlb: <http://www.w3.org/2003/11/swrlb#> .
+@base <http://example.org/SoftwareSupplyChainOnto> .
+
+<http://example.org/SoftwareSupplyChainOnto> rdf:type owl:Ontology .
+
+#################################################################
+#    Classes
+#################################################################
+
+:SoftwareComponent rdf:type owl:Class .
+
+:HighComplexityComponent rdf:type owl:Class ;
+    rdfs:subClassOf :SoftwareComponent ;
+    owl:equivalentClass [
+        rdf:type owl:Class ;
+        owl:intersectionOf (
+            :SoftwareComponent
+            [ rdf:type owl:Restriction ;
+              owl:onProperty :hasTransitiveDependencyCount ;
+              owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                   owl:onDatatype xsd:integer ;
+                                   owl:withRestrictions ( [ xsd:minExclusive 50 ] )
+                                 ]
+            ]
+        )
+    ] .
+
+:Dependency rdf:type owl:Class .
+
+:UntrustedDependency rdf:type owl:Class ;
+    rdfs:subClassOf :Dependency ;
+    owl:equivalentClass [
+        rdf:type owl:Class ;
+        owl:intersectionOf (
+            :Dependency
+            [ rdf:type owl:Restriction ;
+              owl:onProperty :providedBy ;
+              owl:someValuesFrom [
+                  rdf:type owl:Class ;
+                  owl:intersectionOf (
+                      :Supplier
+                      [ rdf:type owl:Restriction ;
+                        owl:onProperty :isVerifiedSupplier ;
+                        owl:hasValue "false"^^xsd:boolean
+                      ]
+                  )
+              ]
+            ]
+        )
+    ] .
+
+:Supplier rdf:type owl:Class .
+
+:License rdf:type owl:Class .
+
+:SupplyChainVulnerability rdf:type owl:Class .
+
+:TrustLevel rdf:type owl:Class .
+
+:Project rdf:type owl:Class .
+
+:LicenseConflict rdf:type owl:Class ;
+    rdfs:subClassOf :Project ;
+    owl:equivalentClass [
+        rdf:type owl:Class ;
+        owl:intersectionOf (
+            :Project
+            [ rdf:type owl:Restriction ;
+              owl:onProperty :isProprietaryProject ;
+              owl:hasValue "true"^^xsd:boolean
+            ]
+            [ rdf:type owl:Restriction ;
+              owl:onProperty [ owl:inverseOf :partOfProject ] ;
+              owl:someValuesFrom [
+                  rdf:type owl:Class ;
+                  owl:intersectionOf (
+                      :SoftwareComponent
+                      [ rdf:type owl:Restriction ;
+                        owl:onProperty :usesLicense ;
+                        owl:hasValue :GPL
+                      ]
+                  )
+              ]
+            ]
+        )
+    ] .
+
+:CompromisedSupplyChain rdf:type owl:Class ;
+    rdfs:subClassOf :Project ;
+    owl:equivalentClass [
+        rdf:type owl:Class ;
+        owl:intersectionOf (
+            :Project
+            [ rdf:type owl:Restriction ;
+              owl:onProperty [ owl:inverseOf :partOfProject ] ;
+              owl:someValuesFrom [
+                  rdf:type owl:Class ;
+                  owl:intersectionOf (
+                      :SoftwareComponent
+                      [ rdf:type owl:Restriction ;
+                        owl:onProperty :hasDependency ;
+                        owl:someValuesFrom [
+                            rdf:type owl:Class ;
+                            owl:intersectionOf (
+                                :Dependency
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty :hasVulnerability ;
+                                  owl:someValuesFrom :SupplyChainVulnerability
+                                ]
+                            )
+                        ]
+                      ]
+                  )
+              ]
+            ]
+        )
+    ] .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+:hasDependency rdf:type owl:ObjectProperty ;
+    rdfs:domain :SoftwareComponent ;
+    rdfs:range :Dependency .
+
+:providedBy rdf:type owl:ObjectProperty ;
+    rdfs:domain [ rdf:type owl:Class ;
+                  owl:unionOf ( :SoftwareComponent :Dependency ) ] ;
+    rdfs:range :Supplier .
+
+:usesLicense rdf:type owl:ObjectProperty ;
+    rdfs:domain [ rdf:type owl:Class ;
+                  owl:unionOf ( :SoftwareComponent :Project ) ] ;
+    rdfs:range :License .
+
+:hasVulnerability rdf:type owl:ObjectProperty ;
+    rdfs:domain [ rdf:type owl:Class ;
+                  owl:unionOf ( :SoftwareComponent :Dependency ) ] ;
+    rdfs:range :SupplyChainVulnerability .
+
+:hasTrustLevel rdf:type owl:ObjectProperty ;
+    rdfs:domain [ rdf:type owl:Class ;
+                  owl:unionOf ( :Dependency :Supplier ) ] ;
+    rdfs:range :TrustLevel .
+
+:partOfProject rdf:type owl:ObjectProperty ;
+    rdfs:domain :SoftwareComponent ;
+    rdfs:range :Project .
+
+#################################################################
+#    Data Properties
+#################################################################
+
+:hasName rdf:type owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+:hasVersion rdf:type owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+:hasTransitiveDependencyCount rdf:type owl:DatatypeProperty ;
+    rdfs:domain :SoftwareComponent ;
+    rdfs:range xsd:integer .
+
+:isVerifiedSupplier rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Supplier ;
+    rdfs:range xsd:boolean .
+
+:isProprietaryProject rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Project ;
+    rdfs:range xsd:boolean .
+
+#################################################################
+#    Individuals (ABox)
+#################################################################
+
+# Projects
+:ProjectX rdf:type owl:NamedIndividual, :Project ;
+    :hasName "Project X" ;
+    :isProprietaryProject "true"^^xsd:boolean .
+
+:ProjectY rdf:type owl:NamedIndividual, :Project ;
+    :hasName "Project Y" ;
+    :isProprietaryProject "false"^^xsd:boolean .
+
+# Components
+:ComponentA rdf:type owl:NamedIndividual, :SoftwareComponent ;
+    :hasName "Component A" ;
+    :partOfProject :ProjectX ;
+    :usesLicense :GPL ;
+    :hasDependency :DepA1 ;
+    :hasTransitiveDependencyCount 60 .
+
+:ComponentB rdf:type owl:NamedIndividual, :SoftwareComponent ;
+    :hasName "Component B" ;
+    :partOfProject :ProjectX ;
+    :usesLicense :ProprietaryLicense ;
+    :hasDependency :DepCommon .
+
+:ComponentC rdf:type owl:NamedIndividual, :SoftwareComponent ;
+    :hasName "Component C" ;
+    :partOfProject :ProjectY ;
+    :usesLicense :MIT .
+
+# Dependencies
+:DepA1 rdf:type owl:NamedIndividual, :Dependency ;
+    :hasName "Dependency A1" ;
+    :providedBy :SupplierUnverified ;
+    :hasVulnerability :Log4jVuln .
+
+:DepB1 rdf:type owl:NamedIndividual, :Dependency ;
+    :hasName "Dependency B1" .
+
+:DepCommon rdf:type owl:NamedIndividual, :Dependency ;
+    :hasName "Common Dependency" .
+
+# Suppliers
+:SupplierTrusted rdf:type owl:NamedIndividual, :Supplier ;
+    :hasName "Trusted Corp" ;
+    :isVerifiedSupplier "true"^^xsd:boolean .
+
+:SupplierUnverified rdf:type owl:NamedIndividual, :Supplier ;
+    :hasName "Unknown Source" ;
+    :isVerifiedSupplier "false"^^xsd:boolean .
+
+# Licenses
+:GPL rdf:type owl:NamedIndividual, :License ;
+    :hasName "GPL" .
+
+:MIT rdf:type owl:NamedIndividual, :License ;
+    :hasName "MIT" .
+
+:ProprietaryLicense rdf:type owl:NamedIndividual, :License ;
+    :hasName "Proprietary" .
+
+# Vulnerabilities
+:Log4jVuln rdf:type owl:NamedIndividual, :SupplyChainVulnerability ;
+    :hasName "Log4j Vulnerability" .
+
+:DependencyConfusionVuln rdf:type owl:NamedIndividual, :SupplyChainVulnerability ;
+    :hasName "Dependency Confusion" .
+
+# Additional Projects (Examples)
+
+# Project 1: Clean Open Source Project (No issues)
+:Project1 rdf:type owl:NamedIndividual, :Project ;
+    :hasName "Project 1 Clean" ;
+    :isProprietaryProject "false"^^xsd:boolean .
+
+:ComponentP1 rdf:type owl:NamedIndividual, :SoftwareComponent ;
+    :hasName "Component P1" ;
+    :partOfProject :Project1 ;
+    :usesLicense :MIT ;
+    :hasDependency :DepP1Safe .
+
+:DepP1Safe rdf:type owl:NamedIndividual, :Dependency ;
+    :hasName "SafeDep" ;
+    :providedBy :SupplierTrusted .
+
+# Project 2: Direct Vulnerability (Compromised)
+:Project2 rdf:type owl:NamedIndividual, :Project ;
+    :hasName "Project 2 Dangerous" ;
+    :isProprietaryProject "false"^^xsd:boolean .
+
+:ComponentP2 rdf:type owl:NamedIndividual, :SoftwareComponent ;
+    :hasName "Component P2" ;
+    :partOfProject :Project2 ;
+    :hasDependency :DepVulnerableDirect .
+
+:DepVulnerableDirect rdf:type owl:NamedIndividual, :Dependency ;
+    :hasName "Vulnerable Direct Dependency" ;
+    :hasVulnerability :Log4jVuln . # Reusing existing vuln
+
+# Project 3: Complex Proprietary (License OK, High Complexity)
+:Project3 rdf:type owl:NamedIndividual, :Project ;
+    :hasName "Project 3 Complex" ;
+    :isProprietaryProject "true"^^xsd:boolean .
+
+:ComponentP3 rdf:type owl:NamedIndividual, :SoftwareComponent ;
+    :hasName "Component P3" ;
+    :partOfProject :Project3 ;
+    :usesLicense :ProprietaryLicense ; # OK for proprietary project
+    :hasTransitiveDependencyCount 120 . # High Complexity!
+
+# Project 4: License Conflict (Proprietary with GPL)
+:Project4 rdf:type owl:NamedIndividual, :Project ;
+    :hasName "Project 4 Illegal" ;
+    :isProprietaryProject "true"^^xsd:boolean .
+
+:ComponentP4 rdf:type owl:NamedIndividual, :SoftwareComponent ;
+    :hasName "Component P4" ;
+    :partOfProject :Project4 ;
+    :usesLicense :GPL . # Conflict!
+
+# Project 5: Untrusted Supply Chain (Dependency from Unknown)
+:Project5 rdf:type owl:NamedIndividual, :Project ;
+    :hasName "Project 5 Risky" ;
+    :isProprietaryProject "false"^^xsd:boolean .
+
+:ComponentP5 rdf:type owl:NamedIndividual, :SoftwareComponent ;
+    :hasName "Component P5" ;
+    :partOfProject :Project5 ;
+    :hasDependency :DepUnknown .
+
+:DepUnknown rdf:type owl:NamedIndividual, :Dependency ;
+    :hasName "Unknown Dependency" ;
+    :providedBy :SupplierUnverified . # Untrusted Dependency
+
+#################################################################
+#    Inferred Triples (Materialized for RDFLib)
+#################################################################
+
+# 1. High Complexity: ComponentA count 60 > 50
+:ComponentA rdf:type :HighComplexityComponent .
+
+# 2. High Complexity: ComponentP3 count 120 > 50
+:ComponentP3 rdf:type :HighComplexityComponent .
+
+# 3. Untrusted Dependency: DepA1 provided by SupplierUnverified
+:DepA1 rdf:type :UntrustedDependency .
+
+# 4. Untrusted Dependency: DepUnknown provided by SupplierUnverified
+:DepUnknown rdf:type :UntrustedDependency .
+
+# 5. License Conflict: ProjectX (Proprietary) contains ComponentA (GPL)
+:ProjectX rdf:type :LicenseConflict .
+
+# 6. License Conflict: Project4 (Proprietary) contains ComponentP4 (GPL)
+:Project4 rdf:type :LicenseConflict .
+
+# 7. Compromised Supply Chain: ProjectX -> ComponentA -> DepA1 -> Log4jVuln
+:ProjectX rdf:type :CompromisedSupplyChain .
+
+# 8. Compromised Supply Chain: Project2 -> ComponentP2 -> DepVulnerableDirect -> Log4jVuln
+:Project2 rdf:type :CompromisedSupplyChain .
+
+#################################################################
+#    SWRL Rules (Representation)
+#################################################################
+
+:HighComplexityRule a swrl:Imp ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate :SoftwareComponent ; swrl:argument1 :c ]
+        [ a swrl:DatavaluePropertyAtom ; swrl:propertyPredicate :hasTransitiveDependencyCount ; swrl:argument1 :c ; swrl:argument2 :n ]
+        [ a swrl:BuiltinAtom ; swrl:builtin swrlb:greaterThan ; swrl:arguments ( :n 50 ) ]
+    ) ;
+    swrl:head (
+        [ a swrl:ClassAtom ; swrl:classPredicate :HighComplexityComponent ; swrl:argument1 :c ]
+    ) .
+
+:UntrustedDependencyRule a swrl:Imp ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate :Dependency ; swrl:argument1 :d ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :providedBy ; swrl:argument1 :d ; swrl:argument2 :s ]
+        [ a swrl:ClassAtom ; swrl:classPredicate :Supplier ; swrl:argument1 :s ]
+        [ a swrl:DatavaluePropertyAtom ; swrl:propertyPredicate :isVerifiedSupplier ; swrl:argument1 :s ; swrl:argument2 "false"^^xsd:boolean ]
+    ) ;
+    swrl:head (
+        [ a swrl:ClassAtom ; swrl:classPredicate :UntrustedDependency ; swrl:argument1 :d ]
+    ) .
+
+:LicenseConflictRule a swrl:Imp ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate :Project ; swrl:argument1 :p ]
+        [ a swrl:DatavaluePropertyAtom ; swrl:propertyPredicate :isProprietaryProject ; swrl:argument1 :p ; swrl:argument2 "true"^^xsd:boolean ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :partOfProject ; swrl:argument1 :c ; swrl:argument2 :p ]
+        [ a swrl:ClassAtom ; swrl:classPredicate :SoftwareComponent ; swrl:argument1 :c ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :usesLicense ; swrl:argument1 :c ; swrl:argument2 :l ]
+        [ a swrl:ClassAtom ; swrl:classPredicate :License ; swrl:argument1 :l ]
+        [ a swrl:DatavaluePropertyAtom ; swrl:propertyPredicate :hasName ; swrl:argument1 :l ; swrl:argument2 "GPL" ]
+    ) ;
+    swrl:head (
+        [ a swrl:ClassAtom ; swrl:classPredicate :LicenseConflict ; swrl:argument1 :p ]
+    ) .
+
+:CompromisedSupplyChainRule a swrl:Imp ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate :Project ; swrl:argument1 :p ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :partOfProject ; swrl:argument1 :c ; swrl:argument2 :p ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasDependency ; swrl:argument1 :c ; swrl:argument2 :d ]
+        [ a swrl:ClassAtom ; swrl:classPredicate :Dependency ; swrl:argument1 :d ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :hasVulnerability ; swrl:argument1 :d ; swrl:argument2 :v ]
+        [ a swrl:ClassAtom ; swrl:classPredicate :SupplyChainVulnerability ; swrl:argument1 :v ]
+    ) ;
+    swrl:head (
+        [ a swrl:ClassAtom ; swrl:classPredicate :CompromisedSupplyChain ; swrl:argument1 :p ]
+    ) .

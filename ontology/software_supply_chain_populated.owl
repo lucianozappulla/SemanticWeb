@@ -1,0 +1,888 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://example.org/SoftwareSupplyChainOnto"
+         xmlns="http://example.org/SoftwareSupplyChainOnto#">
+
+<owl:Ontology rdf:about="http://example.org/SoftwareSupplyChainOnto"/>
+
+<owl:ObjectProperty rdf:about="#hasDependency">
+  <rdfs:domain rdf:resource="#SoftwareComponent"/>
+  <rdfs:range rdf:resource="#Dependency"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#providedBy">
+  <rdfs:domain rdf:resource="#SoftwareComponent"/>
+  <rdfs:domain rdf:resource="#Dependency"/>
+  <rdfs:range rdf:resource="#Supplier"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#usesLicense">
+  <rdfs:domain rdf:resource="#SoftwareComponent"/>
+  <rdfs:domain rdf:resource="#Project"/>
+  <rdfs:range rdf:resource="#License"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasVulnerability">
+  <rdfs:domain rdf:resource="#SoftwareComponent"/>
+  <rdfs:domain rdf:resource="#Dependency"/>
+  <rdfs:range rdf:resource="#SupplyChainVulnerability"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasTrustLevel">
+  <rdfs:domain rdf:resource="#Dependency"/>
+  <rdfs:domain rdf:resource="#Supplier"/>
+  <rdfs:range rdf:resource="#TrustLevel"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#partOfProject">
+  <rdfs:domain rdf:resource="#SoftwareComponent"/>
+  <rdfs:range rdf:resource="#Project"/>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#hasName">
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasVersion">
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasTransitiveDependencyCount">
+  <rdfs:domain rdf:resource="#SoftwareComponent"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#isVerifiedSupplier">
+  <rdfs:domain rdf:resource="#Supplier"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#isProprietaryProject">
+  <rdfs:domain rdf:resource="#Project"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#Project">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#SoftwareComponent">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Dependency">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Supplier">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#License">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#SupplyChainVulnerability">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#TrustLevel">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#HighComplexityComponent">
+  <rdfs:subClassOf rdf:resource="#SoftwareComponent"/>
+</owl:Class>
+
+<owl:Class rdf:about="#UntrustedDependency">
+  <rdfs:subClassOf rdf:resource="#Dependency"/>
+</owl:Class>
+
+<owl:Class rdf:about="#LicenseConflict">
+  <rdfs:subClassOf rdf:resource="#Project"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CompromisedSupplyChain">
+  <rdfs:subClassOf rdf:resource="#Project"/>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#Supplier_1">
+  <rdf:type rdf:resource="#Supplier"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Apache Foundation</hasName>
+  <isVerifiedSupplier rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isVerifiedSupplier>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Supplier_2">
+  <rdf:type rdf:resource="#Supplier"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">NPM Registry</hasName>
+  <isVerifiedSupplier rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isVerifiedSupplier>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Supplier_3">
+  <rdf:type rdf:resource="#Supplier"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Maven Central</hasName>
+  <isVerifiedSupplier rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isVerifiedSupplier>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Supplier_4">
+  <rdf:type rdf:resource="#Supplier"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PyPI</hasName>
+  <isVerifiedSupplier rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isVerifiedSupplier>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Supplier_5">
+  <rdf:type rdf:resource="#Supplier"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Unknown Source</hasName>
+  <isVerifiedSupplier rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isVerifiedSupplier>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Supplier_6">
+  <rdf:type rdf:resource="#Supplier"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Deprecated Maintainer</hasName>
+  <isVerifiedSupplier rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isVerifiedSupplier>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Supplier_7">
+  <rdf:type rdf:resource="#Supplier"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Community Project</hasName>
+  <isVerifiedSupplier rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isVerifiedSupplier>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Supplier_8">
+  <rdf:type rdf:resource="#Supplier"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Enterprise Vendor</hasName>
+  <isVerifiedSupplier rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isVerifiedSupplier>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Supplier_9">
+  <rdf:type rdf:resource="#Supplier"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Open Source Collective</hasName>
+  <isVerifiedSupplier rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isVerifiedSupplier>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Supplier_10">
+  <rdf:type rdf:resource="#Supplier"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Individual Developer</hasName>
+  <isVerifiedSupplier rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isVerifiedSupplier>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Vuln_1">
+  <rdf:type rdf:resource="#SupplyChainVulnerability"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SQL Injection</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Vuln_2">
+  <rdf:type rdf:resource="#SupplyChainVulnerability"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">XSS Attack</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Vuln_3">
+  <rdf:type rdf:resource="#SupplyChainVulnerability"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CSRF Vulnerability</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Vuln_4">
+  <rdf:type rdf:resource="#SupplyChainVulnerability"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Buffer Overflow</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Vuln_5">
+  <rdf:type rdf:resource="#SupplyChainVulnerability"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Remote Code Execution</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Vuln_6">
+  <rdf:type rdf:resource="#SupplyChainVulnerability"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Path Traversal</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Vuln_7">
+  <rdf:type rdf:resource="#SupplyChainVulnerability"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">XML External Entity</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Vuln_8">
+  <rdf:type rdf:resource="#SupplyChainVulnerability"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Insecure Deserialization</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Vuln_9">
+  <rdf:type rdf:resource="#SupplyChainVulnerability"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Security Misconfiguration</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Vuln_10">
+  <rdf:type rdf:resource="#SupplyChainVulnerability"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Broken Authentication</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#License_MIT">
+  <rdf:type rdf:resource="#License"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">MIT</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#License_GPL">
+  <rdf:type rdf:resource="#License"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">GPL</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#License_Apache_2_0">
+  <rdf:type rdf:resource="#License"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Apache-2.0</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#License_BSD_3_Clause">
+  <rdf:type rdf:resource="#License"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">BSD-3-Clause</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#License_Proprietary">
+  <rdf:type rdf:resource="#License"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Proprietary</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#License_LGPL">
+  <rdf:type rdf:resource="#License"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">LGPL</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#License_MPL_2_0">
+  <rdf:type rdf:resource="#License"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">MPL-2.0</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Dep_1">
+  <rdf:type rdf:resource="#Dependency"/>
+  <providedBy rdf:resource="#Supplier_4"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">express</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Dep_2">
+  <rdf:type rdf:resource="#Dependency"/>
+  <providedBy rdf:resource="#Supplier_7"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">react</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Dep_3">
+  <rdf:type rdf:resource="#Dependency"/>
+  <providedBy rdf:resource="#Supplier_5"/>
+  <hasVulnerability rdf:resource="#Vuln_4"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">lodash</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Dep_4">
+  <rdf:type rdf:resource="#Dependency"/>
+  <providedBy rdf:resource="#Supplier_7"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">axios</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Dep_5">
+  <rdf:type rdf:resource="#Dependency"/>
+  <providedBy rdf:resource="#Supplier_8"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moment</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Dep_6">
+  <rdf:type rdf:resource="#Dependency"/>
+  <providedBy rdf:resource="#Supplier_4"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">webpack</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Dep_7">
+  <rdf:type rdf:resource="#Dependency"/>
+  <providedBy rdf:resource="#Supplier_2"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">babel</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Dep_8">
+  <rdf:type rdf:resource="#Dependency"/>
+  <providedBy rdf:resource="#Supplier_9"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">eslint</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Dep_9">
+  <rdf:type rdf:resource="#Dependency"/>
+  <providedBy rdf:resource="#Supplier_6"/>
+  <hasVulnerability rdf:resource="#Vuln_6"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">jest</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Dep_10">
+  <rdf:type rdf:resource="#Dependency"/>
+  <providedBy rdf:resource="#Supplier_3"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">typescript</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Dep_11">
+  <rdf:type rdf:resource="#Dependency"/>
+  <providedBy rdf:resource="#Supplier_10"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">vue</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Dep_12">
+  <rdf:type rdf:resource="#Dependency"/>
+  <providedBy rdf:resource="#Supplier_1"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">angular</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Dep_13">
+  <rdf:type rdf:resource="#Dependency"/>
+  <providedBy rdf:resource="#Supplier_1"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">spring-boot</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Dep_14">
+  <rdf:type rdf:resource="#Dependency"/>
+  <providedBy rdf:resource="#Supplier_9"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">hibernate</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Dep_15">
+  <rdf:type rdf:resource="#Dependency"/>
+  <providedBy rdf:resource="#Supplier_3"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">jackson</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Dep_16">
+  <rdf:type rdf:resource="#Dependency"/>
+  <providedBy rdf:resource="#Supplier_10"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">log4j</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Dep_17">
+  <rdf:type rdf:resource="#Dependency"/>
+  <providedBy rdf:resource="#Supplier_6"/>
+  <hasVulnerability rdf:resource="#Vuln_7"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">junit</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Dep_18">
+  <rdf:type rdf:resource="#Dependency"/>
+  <providedBy rdf:resource="#Supplier_9"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">mockito</hasName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoProject_1">
+  <rdf:type rdf:resource="#Project"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">E-Commerce Platform</hasName>
+  <isProprietaryProject rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isProprietaryProject>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoComp_1_1">
+  <rdf:type rdf:resource="#SoftwareComponent"/>
+  <partOfProject rdf:resource="#AutoProject_1"/>
+  <usesLicense rdf:resource="#License_Proprietary"/>
+  <hasDependency rdf:resource="#Dep_7"/>
+  <hasDependency rdf:resource="#Dep_2"/>
+  <hasDependency rdf:resource="#Dep_14"/>
+  <hasDependency rdf:resource="#Dep_4"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">QueueComponent_1_1</hasName>
+  <hasTransitiveDependencyCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">75</hasTransitiveDependencyCount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoComp_1_2">
+  <rdf:type rdf:resource="#SoftwareComponent"/>
+  <partOfProject rdf:resource="#AutoProject_1"/>
+  <usesLicense rdf:resource="#License_MPL_2_0"/>
+  <hasDependency rdf:resource="#Dep_3"/>
+  <hasDependency rdf:resource="#Dep_5"/>
+  <hasDependency rdf:resource="#Dep_1"/>
+  <hasDependency rdf:resource="#Dep_9"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DatabaseComponent_1_2</hasName>
+  <hasTransitiveDependencyCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">33</hasTransitiveDependencyCount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoComp_1_3">
+  <rdf:type rdf:resource="#SoftwareComponent"/>
+  <partOfProject rdf:resource="#AutoProject_1"/>
+  <usesLicense rdf:resource="#License_GPL"/>
+  <hasDependency rdf:resource="#Dep_4"/>
+  <hasDependency rdf:resource="#Dep_16"/>
+  <hasDependency rdf:resource="#Dep_3"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ValidatorComponent_1_3</hasName>
+  <hasTransitiveDependencyCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">33</hasTransitiveDependencyCount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoComp_1_4">
+  <rdf:type rdf:resource="#SoftwareComponent"/>
+  <partOfProject rdf:resource="#AutoProject_1"/>
+  <usesLicense rdf:resource="#License_Proprietary"/>
+  <hasDependency rdf:resource="#Dep_7"/>
+  <hasDependency rdf:resource="#Dep_8"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CacheComponent_1_4</hasName>
+  <hasTransitiveDependencyCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">68</hasTransitiveDependencyCount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoProject_2">
+  <rdf:type rdf:resource="#Project"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mobile Banking App</hasName>
+  <isProprietaryProject rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isProprietaryProject>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoComp_2_1">
+  <rdf:type rdf:resource="#SoftwareComponent"/>
+  <partOfProject rdf:resource="#AutoProject_2"/>
+  <usesLicense rdf:resource="#License_BSD_3_Clause"/>
+  <hasDependency rdf:resource="#Dep_11"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">APIComponent_2_1</hasName>
+  <hasTransitiveDependencyCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">107</hasTransitiveDependencyCount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoComp_2_2">
+  <rdf:type rdf:resource="#SoftwareComponent"/>
+  <partOfProject rdf:resource="#AutoProject_2"/>
+  <usesLicense rdf:resource="#License_BSD_3_Clause"/>
+  <hasDependency rdf:resource="#Dep_13"/>
+  <hasDependency rdf:resource="#Dep_10"/>
+  <hasDependency rdf:resource="#Dep_14"/>
+  <hasDependency rdf:resource="#Dep_9"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ValidatorComponent_2_2</hasName>
+  <hasTransitiveDependencyCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">116</hasTransitiveDependencyCount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoComp_2_3">
+  <rdf:type rdf:resource="#SoftwareComponent"/>
+  <partOfProject rdf:resource="#AutoProject_2"/>
+  <usesLicense rdf:resource="#License_GPL"/>
+  <hasDependency rdf:resource="#Dep_10"/>
+  <hasDependency rdf:resource="#Dep_18"/>
+  <hasDependency rdf:resource="#Dep_7"/>
+  <hasDependency rdf:resource="#Dep_4"/>
+  <hasDependency rdf:resource="#Dep_11"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">AuthComponent_2_3</hasName>
+  <hasTransitiveDependencyCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">122</hasTransitiveDependencyCount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoComp_2_4">
+  <rdf:type rdf:resource="#SoftwareComponent"/>
+  <partOfProject rdf:resource="#AutoProject_2"/>
+  <usesLicense rdf:resource="#License_BSD_3_Clause"/>
+  <hasDependency rdf:resource="#Dep_14"/>
+  <hasDependency rdf:resource="#Dep_6"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">QueueComponent_2_4</hasName>
+  <hasTransitiveDependencyCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">63</hasTransitiveDependencyCount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoProject_3">
+  <rdf:type rdf:resource="#Project"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Healthcare Portal</hasName>
+  <isProprietaryProject rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isProprietaryProject>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoComp_3_1">
+  <rdf:type rdf:resource="#SoftwareComponent"/>
+  <partOfProject rdf:resource="#AutoProject_3"/>
+  <usesLicense rdf:resource="#License_BSD_3_Clause"/>
+  <hasDependency rdf:resource="#Dep_7"/>
+  <hasDependency rdf:resource="#Dep_6"/>
+  <hasDependency rdf:resource="#Dep_9"/>
+  <hasDependency rdf:resource="#Dep_18"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CacheComponent_3_1</hasName>
+  <hasTransitiveDependencyCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">72</hasTransitiveDependencyCount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoComp_3_2">
+  <rdf:type rdf:resource="#SoftwareComponent"/>
+  <partOfProject rdf:resource="#AutoProject_3"/>
+  <usesLicense rdf:resource="#License_MIT"/>
+  <hasDependency rdf:resource="#Dep_2"/>
+  <hasDependency rdf:resource="#Dep_10"/>
+  <hasDependency rdf:resource="#Dep_18"/>
+  <hasDependency rdf:resource="#Dep_16"/>
+  <hasDependency rdf:resource="#Dep_11"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">APIComponent_3_2</hasName>
+  <hasTransitiveDependencyCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">73</hasTransitiveDependencyCount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoComp_3_3">
+  <rdf:type rdf:resource="#SoftwareComponent"/>
+  <partOfProject rdf:resource="#AutoProject_3"/>
+  <usesLicense rdf:resource="#License_MIT"/>
+  <hasDependency rdf:resource="#Dep_5"/>
+  <hasDependency rdf:resource="#Dep_12"/>
+  <hasDependency rdf:resource="#Dep_18"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">AuthComponent_3_3</hasName>
+  <hasTransitiveDependencyCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">20</hasTransitiveDependencyCount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoProject_4">
+  <rdf:type rdf:resource="#Project"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">IoT Dashboard</hasName>
+  <isProprietaryProject rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isProprietaryProject>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoComp_4_1">
+  <rdf:type rdf:resource="#SoftwareComponent"/>
+  <partOfProject rdf:resource="#AutoProject_4"/>
+  <usesLicense rdf:resource="#License_Apache_2_0"/>
+  <hasDependency rdf:resource="#Dep_17"/>
+  <hasDependency rdf:resource="#Dep_10"/>
+  <hasDependency rdf:resource="#Dep_9"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DatabaseComponent_4_1</hasName>
+  <hasTransitiveDependencyCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">48</hasTransitiveDependencyCount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoComp_4_2">
+  <rdf:type rdf:resource="#SoftwareComponent"/>
+  <partOfProject rdf:resource="#AutoProject_4"/>
+  <usesLicense rdf:resource="#License_Proprietary"/>
+  <hasDependency rdf:resource="#Dep_1"/>
+  <hasDependency rdf:resource="#Dep_9"/>
+  <hasDependency rdf:resource="#Dep_12"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ParserComponent_4_2</hasName>
+  <hasTransitiveDependencyCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">91</hasTransitiveDependencyCount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoProject_5">
+  <rdf:type rdf:resource="#Project"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Cloud Storage Service</hasName>
+  <isProprietaryProject rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isProprietaryProject>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoComp_5_1">
+  <rdf:type rdf:resource="#SoftwareComponent"/>
+  <partOfProject rdf:resource="#AutoProject_5"/>
+  <usesLicense rdf:resource="#License_Proprietary"/>
+  <hasDependency rdf:resource="#Dep_17"/>
+  <hasDependency rdf:resource="#Dep_12"/>
+  <hasDependency rdf:resource="#Dep_4"/>
+  <hasDependency rdf:resource="#Dep_8"/>
+  <hasDependency rdf:resource="#Dep_13"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ParserComponent_5_1</hasName>
+  <hasTransitiveDependencyCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">26</hasTransitiveDependencyCount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoComp_5_2">
+  <rdf:type rdf:resource="#SoftwareComponent"/>
+  <partOfProject rdf:resource="#AutoProject_5"/>
+  <usesLicense rdf:resource="#License_Proprietary"/>
+  <hasDependency rdf:resource="#Dep_1"/>
+  <hasDependency rdf:resource="#Dep_7"/>
+  <hasDependency rdf:resource="#Dep_16"/>
+  <hasDependency rdf:resource="#Dep_13"/>
+  <hasDependency rdf:resource="#Dep_8"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">QueueComponent_5_2</hasName>
+  <hasTransitiveDependencyCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">35</hasTransitiveDependencyCount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoComp_5_3">
+  <rdf:type rdf:resource="#SoftwareComponent"/>
+  <partOfProject rdf:resource="#AutoProject_5"/>
+  <usesLicense rdf:resource="#License_Proprietary"/>
+  <hasDependency rdf:resource="#Dep_3"/>
+  <hasDependency rdf:resource="#Dep_4"/>
+  <hasDependency rdf:resource="#Dep_16"/>
+  <hasDependency rdf:resource="#Dep_6"/>
+  <hasDependency rdf:resource="#Dep_1"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">AuthComponent_5_3</hasName>
+  <hasTransitiveDependencyCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</hasTransitiveDependencyCount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoComp_5_4">
+  <rdf:type rdf:resource="#SoftwareComponent"/>
+  <partOfProject rdf:resource="#AutoProject_5"/>
+  <usesLicense rdf:resource="#License_MIT"/>
+  <hasDependency rdf:resource="#Dep_8"/>
+  <hasDependency rdf:resource="#Dep_1"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ParserComponent_5_4</hasName>
+  <hasTransitiveDependencyCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">148</hasTransitiveDependencyCount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoProject_6">
+  <rdf:type rdf:resource="#Project"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Analytics Engine</hasName>
+  <isProprietaryProject rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isProprietaryProject>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoComp_6_1">
+  <rdf:type rdf:resource="#SoftwareComponent"/>
+  <partOfProject rdf:resource="#AutoProject_6"/>
+  <usesLicense rdf:resource="#License_MPL_2_0"/>
+  <hasDependency rdf:resource="#Dep_8"/>
+  <hasDependency rdf:resource="#Dep_5"/>
+  <hasDependency rdf:resource="#Dep_3"/>
+  <hasDependency rdf:resource="#Dep_15"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ParserComponent_6_1</hasName>
+  <hasTransitiveDependencyCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">26</hasTransitiveDependencyCount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoComp_6_2">
+  <rdf:type rdf:resource="#SoftwareComponent"/>
+  <partOfProject rdf:resource="#AutoProject_6"/>
+  <usesLicense rdf:resource="#License_MPL_2_0"/>
+  <hasDependency rdf:resource="#Dep_13"/>
+  <hasDependency rdf:resource="#Dep_2"/>
+  <hasDependency rdf:resource="#Dep_1"/>
+  <hasDependency rdf:resource="#Dep_12"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ValidatorComponent_6_2</hasName>
+  <hasTransitiveDependencyCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">148</hasTransitiveDependencyCount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoComp_6_3">
+  <rdf:type rdf:resource="#SoftwareComponent"/>
+  <partOfProject rdf:resource="#AutoProject_6"/>
+  <usesLicense rdf:resource="#License_GPL"/>
+  <hasDependency rdf:resource="#Dep_14"/>
+  <hasDependency rdf:resource="#Dep_12"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DatabaseComponent_6_3</hasName>
+  <hasTransitiveDependencyCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">149</hasTransitiveDependencyCount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoProject_7">
+  <rdf:type rdf:resource="#Project"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Payment Gateway</hasName>
+  <isProprietaryProject rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isProprietaryProject>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoComp_7_1">
+  <rdf:type rdf:resource="#SoftwareComponent"/>
+  <partOfProject rdf:resource="#AutoProject_7"/>
+  <usesLicense rdf:resource="#License_MIT"/>
+  <hasDependency rdf:resource="#Dep_13"/>
+  <hasDependency rdf:resource="#Dep_17"/>
+  <hasDependency rdf:resource="#Dep_11"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CacheComponent_7_1</hasName>
+  <hasTransitiveDependencyCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">133</hasTransitiveDependencyCount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoComp_7_2">
+  <rdf:type rdf:resource="#SoftwareComponent"/>
+  <partOfProject rdf:resource="#AutoProject_7"/>
+  <usesLicense rdf:resource="#License_MIT"/>
+  <hasDependency rdf:resource="#Dep_4"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DatabaseComponent_7_2</hasName>
+  <hasTransitiveDependencyCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">117</hasTransitiveDependencyCount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoComp_7_3">
+  <rdf:type rdf:resource="#SoftwareComponent"/>
+  <partOfProject rdf:resource="#AutoProject_7"/>
+  <usesLicense rdf:resource="#License_MIT"/>
+  <hasDependency rdf:resource="#Dep_14"/>
+  <hasDependency rdf:resource="#Dep_1"/>
+  <hasDependency rdf:resource="#Dep_9"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">QueueComponent_7_3</hasName>
+  <hasTransitiveDependencyCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">36</hasTransitiveDependencyCount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoComp_7_4">
+  <rdf:type rdf:resource="#SoftwareComponent"/>
+  <partOfProject rdf:resource="#AutoProject_7"/>
+  <usesLicense rdf:resource="#License_Proprietary"/>
+  <hasDependency rdf:resource="#Dep_7"/>
+  <hasDependency rdf:resource="#Dep_18"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">QueueComponent_7_4</hasName>
+  <hasTransitiveDependencyCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">114</hasTransitiveDependencyCount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoProject_8">
+  <rdf:type rdf:resource="#Project"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Social Media App</hasName>
+  <isProprietaryProject rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isProprietaryProject>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoComp_8_1">
+  <rdf:type rdf:resource="#SoftwareComponent"/>
+  <partOfProject rdf:resource="#AutoProject_8"/>
+  <usesLicense rdf:resource="#License_LGPL"/>
+  <hasDependency rdf:resource="#Dep_14"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ValidatorComponent_8_1</hasName>
+  <hasTransitiveDependencyCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">98</hasTransitiveDependencyCount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoComp_8_2">
+  <rdf:type rdf:resource="#SoftwareComponent"/>
+  <partOfProject rdf:resource="#AutoProject_8"/>
+  <usesLicense rdf:resource="#License_LGPL"/>
+  <hasDependency rdf:resource="#Dep_9"/>
+  <hasDependency rdf:resource="#Dep_3"/>
+  <hasDependency rdf:resource="#Dep_18"/>
+  <hasDependency rdf:resource="#Dep_4"/>
+  <hasDependency rdf:resource="#Dep_13"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ParserComponent_8_2</hasName>
+  <hasTransitiveDependencyCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">39</hasTransitiveDependencyCount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoComp_8_3">
+  <rdf:type rdf:resource="#SoftwareComponent"/>
+  <partOfProject rdf:resource="#AutoProject_8"/>
+  <usesLicense rdf:resource="#License_LGPL"/>
+  <hasDependency rdf:resource="#Dep_13"/>
+  <hasDependency rdf:resource="#Dep_12"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DatabaseComponent_8_3</hasName>
+  <hasTransitiveDependencyCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">146</hasTransitiveDependencyCount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoProject_9">
+  <rdf:type rdf:resource="#Project"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Video Streaming Service</hasName>
+  <isProprietaryProject rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isProprietaryProject>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoComp_9_1">
+  <rdf:type rdf:resource="#SoftwareComponent"/>
+  <partOfProject rdf:resource="#AutoProject_9"/>
+  <usesLicense rdf:resource="#License_Proprietary"/>
+  <hasDependency rdf:resource="#Dep_16"/>
+  <hasDependency rdf:resource="#Dep_8"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RendererComponent_9_1</hasName>
+  <hasTransitiveDependencyCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">13</hasTransitiveDependencyCount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoComp_9_2">
+  <rdf:type rdf:resource="#SoftwareComponent"/>
+  <partOfProject rdf:resource="#AutoProject_9"/>
+  <usesLicense rdf:resource="#License_Apache_2_0"/>
+  <hasDependency rdf:resource="#Dep_6"/>
+  <hasDependency rdf:resource="#Dep_10"/>
+  <hasDependency rdf:resource="#Dep_14"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RendererComponent_9_2</hasName>
+  <hasTransitiveDependencyCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">26</hasTransitiveDependencyCount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoComp_9_3">
+  <rdf:type rdf:resource="#SoftwareComponent"/>
+  <partOfProject rdf:resource="#AutoProject_9"/>
+  <usesLicense rdf:resource="#License_LGPL"/>
+  <hasDependency rdf:resource="#Dep_16"/>
+  <hasDependency rdf:resource="#Dep_15"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ParserComponent_9_3</hasName>
+  <hasTransitiveDependencyCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">93</hasTransitiveDependencyCount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoProject_10">
+  <rdf:type rdf:resource="#Project"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Enterprise CRM</hasName>
+  <isProprietaryProject rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isProprietaryProject>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoComp_10_1">
+  <rdf:type rdf:resource="#SoftwareComponent"/>
+  <partOfProject rdf:resource="#AutoProject_10"/>
+  <usesLicense rdf:resource="#License_Proprietary"/>
+  <hasDependency rdf:resource="#Dep_7"/>
+  <hasDependency rdf:resource="#Dep_13"/>
+  <hasDependency rdf:resource="#Dep_14"/>
+  <hasDependency rdf:resource="#Dep_10"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">QueueComponent_10_1</hasName>
+  <hasTransitiveDependencyCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">64</hasTransitiveDependencyCount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoComp_10_2">
+  <rdf:type rdf:resource="#SoftwareComponent"/>
+  <partOfProject rdf:resource="#AutoProject_10"/>
+  <usesLicense rdf:resource="#License_Apache_2_0"/>
+  <hasDependency rdf:resource="#Dep_15"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EncoderComponent_10_2</hasName>
+  <hasTransitiveDependencyCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">148</hasTransitiveDependencyCount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoComp_10_3">
+  <rdf:type rdf:resource="#SoftwareComponent"/>
+  <partOfProject rdf:resource="#AutoProject_10"/>
+  <usesLicense rdf:resource="#License_MIT"/>
+  <hasDependency rdf:resource="#Dep_8"/>
+  <hasDependency rdf:resource="#Dep_11"/>
+  <hasDependency rdf:resource="#Dep_2"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DatabaseComponent_10_3</hasName>
+  <hasTransitiveDependencyCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">113</hasTransitiveDependencyCount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoComp_10_4">
+  <rdf:type rdf:resource="#SoftwareComponent"/>
+  <partOfProject rdf:resource="#AutoProject_10"/>
+  <usesLicense rdf:resource="#License_Apache_2_0"/>
+  <hasDependency rdf:resource="#Dep_4"/>
+  <hasDependency rdf:resource="#Dep_16"/>
+  <hasDependency rdf:resource="#Dep_1"/>
+  <hasDependency rdf:resource="#Dep_10"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ParserComponent_10_4</hasName>
+  <hasTransitiveDependencyCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">76</hasTransitiveDependencyCount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoProject_11">
+  <rdf:type rdf:resource="#Project"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Supply Chain Manager</hasName>
+  <isProprietaryProject rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isProprietaryProject>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoComp_11_1">
+  <rdf:type rdf:resource="#SoftwareComponent"/>
+  <partOfProject rdf:resource="#AutoProject_11"/>
+  <usesLicense rdf:resource="#License_Proprietary"/>
+  <hasDependency rdf:resource="#Dep_1"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ValidatorComponent_11_1</hasName>
+  <hasTransitiveDependencyCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">20</hasTransitiveDependencyCount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoComp_11_2">
+  <rdf:type rdf:resource="#SoftwareComponent"/>
+  <partOfProject rdf:resource="#AutoProject_11"/>
+  <usesLicense rdf:resource="#License_MIT"/>
+  <hasDependency rdf:resource="#Dep_17"/>
+  <hasDependency rdf:resource="#Dep_16"/>
+  <hasDependency rdf:resource="#Dep_5"/>
+  <hasDependency rdf:resource="#Dep_2"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EncoderComponent_11_2</hasName>
+  <hasTransitiveDependencyCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">41</hasTransitiveDependencyCount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoProject_12">
+  <rdf:type rdf:resource="#Project"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">AI Model Trainer</hasName>
+  <isProprietaryProject rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isProprietaryProject>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoComp_12_1">
+  <rdf:type rdf:resource="#SoftwareComponent"/>
+  <partOfProject rdf:resource="#AutoProject_12"/>
+  <usesLicense rdf:resource="#License_GPL"/>
+  <hasDependency rdf:resource="#Dep_8"/>
+  <hasDependency rdf:resource="#Dep_9"/>
+  <hasDependency rdf:resource="#Dep_15"/>
+  <hasDependency rdf:resource="#Dep_18"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">QueueComponent_12_1</hasName>
+  <hasTransitiveDependencyCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</hasTransitiveDependencyCount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoComp_12_2">
+  <rdf:type rdf:resource="#SoftwareComponent"/>
+  <partOfProject rdf:resource="#AutoProject_12"/>
+  <usesLicense rdf:resource="#License_MIT"/>
+  <hasDependency rdf:resource="#Dep_17"/>
+  <hasDependency rdf:resource="#Dep_4"/>
+  <hasDependency rdf:resource="#Dep_1"/>
+  <hasDependency rdf:resource="#Dep_11"/>
+  <hasDependency rdf:resource="#Dep_15"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EncoderComponent_12_2</hasName>
+  <hasTransitiveDependencyCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">84</hasTransitiveDependencyCount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoComp_12_3">
+  <rdf:type rdf:resource="#SoftwareComponent"/>
+  <partOfProject rdf:resource="#AutoProject_12"/>
+  <usesLicense rdf:resource="#License_Apache_2_0"/>
+  <hasDependency rdf:resource="#Dep_6"/>
+  <hasDependency rdf:resource="#Dep_5"/>
+  <hasDependency rdf:resource="#Dep_11"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ParserComponent_12_3</hasName>
+  <hasTransitiveDependencyCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">37</hasTransitiveDependencyCount>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AutoComp_12_4">
+  <rdf:type rdf:resource="#SoftwareComponent"/>
+  <partOfProject rdf:resource="#AutoProject_12"/>
+  <usesLicense rdf:resource="#License_LGPL"/>
+  <hasDependency rdf:resource="#Dep_4"/>
+  <hasDependency rdf:resource="#Dep_8"/>
+  <hasDependency rdf:resource="#Dep_13"/>
+  <hasDependency rdf:resource="#Dep_3"/>
+  <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">AuthComponent_12_4</hasName>
+  <hasTransitiveDependencyCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">73</hasTransitiveDependencyCount>
+</owl:NamedIndividual>
+
+
+</rdf:RDF>
